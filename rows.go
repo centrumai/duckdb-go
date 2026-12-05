@@ -201,6 +201,9 @@ func logicalTypeString(logicalType mapping.LogicalType) string {
 }
 
 func logicalTypeName(logicalType mapping.LogicalType) string {
+	if mapping.LogicalTypeGetAlias(logicalType) == aliasJSON {
+		return aliasJSON
+	}
 	t := mapping.GetTypeId(logicalType)
 	switch t {
 	case TYPE_DECIMAL:

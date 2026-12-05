@@ -223,11 +223,7 @@ func (vec *vector) getJSON(rowIdx mapping.IdxT) (any, error) {
 	if !ok {
 		return nil, errInternal
 	}
-	var value any
-	if err := json.Unmarshal([]byte(data), &value); err != nil {
-		return nil, err
-	}
-	return value, nil
+	return json.RawMessage(data), nil
 }
 
 func (vec *vector) getDecimal(rowIdx mapping.IdxT) (Decimal, error) {
